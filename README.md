@@ -26,7 +26,7 @@ Then install and publish the configuration:
 
 ```bash
 composer require prabin194/fault-relay
-php artisan vendor:publish --tag=bos-monitoring-config
+php artisan vendor:publish --tag=fault-relay-config
 ```
 
 ## Configuration (`.env`)
@@ -34,12 +34,12 @@ php artisan vendor:publish --tag=bos-monitoring-config
 Configure your application-specific ingestion endpoint and token in `.env`:
 
 ```dotenv
-BOS_MONITORING_ENABLED=true
-BOS_MONITORING_URL=https://your-monitoring-host.example/api/v1/ingest/errors
-BOS_MONITORING_TOKEN=your-application-token
-BOS_MONITORING_APP_ID=your-application-uuid
-BOS_MONITORING_ENV=production
-BOS_MONITORING_DELIVERY=queue
+FAULT_RELAY_ENABLED=true
+FAULT_RELAY_URL=https://your-monitoring-host.example/api/v1/ingest/errors
+FAULT_RELAY_TOKEN=your-application-token
+FAULT_RELAY_APP_ID=your-application-uuid
+FAULT_RELAY_ENV=production
+FAULT_RELAY_DELIVERY=queue
 ```
 
 ## Laravel Integration
@@ -47,22 +47,22 @@ BOS_MONITORING_DELIVERY=queue
 ### Laravel 11 / 12 (`bootstrap/app.php`)
 
 ```php
-use BosNepal\Monitoring\BosMonitoring;
+use FaultRelay\Laravel\FaultRelay;
 
 ->withExceptions(function (Exceptions $exceptions) {
-    BosMonitoring::register($exceptions);
+    FaultRelay::register($exceptions);
 })
 ```
 
 ### Explicit Reporting for Caught Exceptions
 
 ```php
-use BosNepal\Monitoring\BosMonitoring;
+use FaultRelay\Laravel\FaultRelay;
 
 try {
     // ...
 } catch (\Throwable $e) {
-    app(BosMonitoring::class)->capture($e, severity: 'critical', correlationId: $requestId);
+    app(FaultRelay::class)->capture($e, severity: 'critical', correlationId: $requestId);
 }
 ```
 

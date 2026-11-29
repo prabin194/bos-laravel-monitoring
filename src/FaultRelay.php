@@ -1,15 +1,15 @@
 <?php
 
-namespace BosNepal\Monitoring;
+namespace FaultRelay\Laravel;
 
-use BosNepal\Monitoring\Jobs\SendErrorReportJob;
-use BosNepal\Monitoring\Services\MonitoringClient;
-use BosNepal\Monitoring\Services\PayloadSanitizer;
+use FaultRelay\Laravel\Jobs\SendErrorReportJob;
+use FaultRelay\Laravel\Services\PayloadSanitizer;
+use FaultRelay\Laravel\Services\RelayClient;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Support\Str;
 use Throwable;
 
-class BosMonitoring
+class FaultRelay
 {
     /** @var array<int, bool> */
     private array $reportedObjectIds = [];
@@ -18,7 +18,7 @@ class BosMonitoring
 
     public function __construct(
         private readonly PayloadSanitizer $sanitizer,
-        private readonly MonitoringClient $client
+        private readonly RelayClient $client
     ) {}
 
     /**
@@ -35,7 +35,7 @@ class BosMonitoring
 
     public function capture(Throwable $e, string $severity = 'error', ?string $correlationId = null): void
     {
-        if (! config('bos-monitoring.enabled', false) || $this->isDispatching) {
+        if (! config('fault-relay.enabled', false) || $this->isDispatching) {
             return;
         }
 
@@ -53,10 +53,10 @@ class BosMonitoring
         try {
             $payload = $this->buildPayload($e, $severity, $correlationId);
 
-            if (config('bos-monitoring.delivery', 'queue') === 'queue') {
+            if (config('fault-relay.delivery', 'queue') === 'queue') {
                 $job = new SendErrorReportJob($payload);
-                $connection = config('bos-monitoring.queue_connection');
-                $queue = config('bos-monitoring.queue_name', 'monitoring');
+                $connection = config('fault-relay.queue_connection');
+                $queue = config('fault-relay.queue_name', 'monitoring');
 
                 if ($connection) {
                     $job->onConnection($connection);
@@ -70,7 +70,7 @@ class BosMonitoring
                 $this->client->send($payload);
             }
         } catch (Throwable) {
-            // Never allow monitoring failures to interrupt production requests.
+            // Never allow relay failures to interrupt production requests.
         } finally {
             $this->isDispatching = false;
         }
@@ -83,16 +83,16 @@ class BosMonitoring
     {
         return [
             'event_uuid' => (string) Str::uuid(),
-            'application_id' => (string) config('bos-monitoring.app_id', ''),
-            'environment' => (string) config('bos-monitoring.env', 'production'),
+            'application_id' => (string) config('fault-relay.app_id', ''),
+            'environment' => (string) config('fault-relay.env', 'production'),
             'exception_type' => get_class($e),
             'message' => $this->sanitizer->sanitizeMessage($e->getMessage()),
             'source_file' => $this->sanitizer->relativePath($e->getFile()),
             'line_number' => $e->getLine(),
             'stack_trace' => $this->sanitizer->sanitizeTrace($e->getTrace()),
             'timestamp' => gmdate('c'),
-            'release_version' => config('bos-monitoring.release'),
-            'server_identifier' => config('bos-monitoring.server_id'),
+            'release_version' => config('fault-relay.release'),
+            'server_identifier' => config('fault-relay.server_id'),
             'severity' => $severity,
             'correlation_id' => $correlationId,
         ];
@@ -100,7 +100,7 @@ class BosMonitoring
 
     private function shouldIgnore(Throwable $e): bool
     {
-        foreach ((array) config('bos-monitoring.ignored_exceptions', []) as $ignoredClass) {
+        foreach ((array) config('fault-relay.ignored_exceptions', []) as $ignoredClass) {
             if ($e instanceof $ignoredClass) {
                 return true;
             }

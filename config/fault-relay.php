@@ -3,36 +3,36 @@
 return [
     /*
     |--------------------------------------------------------------------------
-    | Enable BOS Monitoring
+    | Enable Fault Relay
     |--------------------------------------------------------------------------
     */
-    'enabled' => (bool) env('BOS_MONITORING_ENABLED', false),
+    'enabled' => (bool) env('FAULT_RELAY_ENABLED', false),
 
     /*
     |--------------------------------------------------------------------------
-    | Central Ingestion Endpoint & Credentials
+    | Ingestion Endpoint & Credentials
     |--------------------------------------------------------------------------
     */
-    'url' => env('BOS_MONITORING_URL', ''),
-    'token' => env('BOS_MONITORING_TOKEN', ''),
-    'app_id' => env('BOS_MONITORING_APP_ID', ''),
-    'env' => env('BOS_MONITORING_ENV', env('APP_ENV', 'production')),
-    'release' => env('BOS_MONITORING_RELEASE'),
-    'server_id' => env('BOS_MONITORING_SERVER_ID', gethostname() ?: null),
+    'url' => env('FAULT_RELAY_URL', ''),
+    'token' => env('FAULT_RELAY_TOKEN', ''),
+    'app_id' => env('FAULT_RELAY_APP_ID', ''),
+    'env' => env('FAULT_RELAY_ENV', env('APP_ENV', 'production')),
+    'release' => env('FAULT_RELAY_RELEASE'),
+    'server_id' => env('FAULT_RELAY_SERVER_ID', gethostname() ?: null),
 
     /*
     |--------------------------------------------------------------------------
     | Non-Blocking Delivery Settings
     |--------------------------------------------------------------------------
     */
-    'delivery' => env('BOS_MONITORING_DELIVERY', 'queue'), // 'queue' or 'best_effort'
-    'queue_connection' => env('BOS_MONITORING_QUEUE_CONNECTION'),
-    'queue_name' => env('BOS_MONITORING_QUEUE', 'monitoring'),
-    'connect_timeout' => (float) env('BOS_MONITORING_CONNECT_TIMEOUT', 1.5),
-    'timeout' => (float) env('BOS_MONITORING_TIMEOUT', 3.0),
-    'max_retries' => (int) env('BOS_MONITORING_MAX_RETRIES', 3),
-    'max_event_bytes' => (int) env('BOS_MONITORING_MAX_EVENT_BYTES', 65536),
-    'max_trace_frames' => (int) env('BOS_MONITORING_MAX_TRACE_FRAMES', 30),
+    'delivery' => env('FAULT_RELAY_DELIVERY', 'queue'), // 'queue' or 'best_effort'
+    'queue_connection' => env('FAULT_RELAY_QUEUE_CONNECTION'),
+    'queue_name' => env('FAULT_RELAY_QUEUE', 'monitoring'),
+    'connect_timeout' => (float) env('FAULT_RELAY_CONNECT_TIMEOUT', 1.5),
+    'timeout' => (float) env('FAULT_RELAY_TIMEOUT', 3.0),
+    'max_retries' => (int) env('FAULT_RELAY_MAX_RETRIES', 3),
+    'max_event_bytes' => (int) env('FAULT_RELAY_MAX_EVENT_BYTES', 65536),
+    'max_trace_frames' => (int) env('FAULT_RELAY_MAX_TRACE_FRAMES', 30),
 
     /*
     |--------------------------------------------------------------------------

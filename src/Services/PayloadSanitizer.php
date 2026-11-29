@@ -1,6 +1,6 @@
 <?php
 
-namespace BosNepal\Monitoring\Services;
+namespace FaultRelay\Laravel\Services;
 
 class PayloadSanitizer
 {

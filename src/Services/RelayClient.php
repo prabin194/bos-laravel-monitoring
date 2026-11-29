@@ -1,11 +1,11 @@
 <?php
 
-namespace BosNepal\Monitoring\Services;
+namespace FaultRelay\Laravel\Services;
 
 use Illuminate\Support\Facades\Http;
 use Throwable;
 
-class MonitoringClient
+class RelayClient
 {
     public function __construct(
         private readonly string $url,

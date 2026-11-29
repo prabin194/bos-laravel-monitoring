@@ -1,8 +1,8 @@
 <?php
 
-namespace BosNepal\Monitoring\Jobs;
+namespace FaultRelay\Laravel\Jobs;
 
-use BosNepal\Monitoring\Services\MonitoringClient;
+use FaultRelay\Laravel\Services\RelayClient;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -23,7 +23,7 @@ class SendErrorReportJob implements ShouldQueue
      */
     public function __construct(public readonly array $payload) {}
 
-    public function handle(MonitoringClient $client): void
+    public function handle(RelayClient $client): void
     {
         $client->send($this->payload);
     }
