@@ -2,7 +2,19 @@
     "name": "prabin194/fault-relay",
     "description": "Lightweight, non-blocking Laravel exception relay client with payload sanitization and queue-based delivery.",
     "type": "library",
+    "keywords": [
+        "laravel",
+        "exceptions",
+        "error-reporting",
+        "monitoring",
+        "sanitization"
+    ],
+    "homepage": "https://github.com/prabin194/fault-relay",
     "license": "MIT",
+    "support": {
+        "issues": "https://github.com/prabin194/fault-relay/issues",
+        "source": "https://github.com/prabin194/fault-relay"
+    },
     "require": {
         "php": "^8.2",
         "illuminate/support": "^10.0|^11.0|^12.0",
@@ -18,6 +30,14 @@
         "psr-4": {
             "FaultRelay\\Laravel\\": "src/"
         }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "FaultRelay\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit"
     },
     "extra": {
         "laravel": {
