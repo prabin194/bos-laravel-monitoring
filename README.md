@@ -1,6 +1,6 @@
 # bosnepal/laravel-monitoring
 
-Lightweight, non-blocking exception monitoring client for BOS Nepal Laravel applications. Reports sanitized, deduplicated exceptions to the central [BOS Monitoring](https://github.com/prabin194/bos-monitoring) platform without interrupting production requests.
+Lightweight, non-blocking exception monitoring client for Laravel applications. Reports sanitized, deduplicated exceptions to a configured central monitoring ingestion endpoint without interrupting production requests.
 
 ---
 
@@ -11,6 +11,19 @@ Lightweight, non-blocking exception monitoring client for BOS Nepal Laravel appl
 
 ## Installation
 
+Add the repository to your application's `composer.json`:
+
+```json
+"repositories": [
+    {
+        "type": "vcs",
+        "url": "https://github.com/prabin194/bos-laravel-monitoring.git"
+    }
+]
+```
+
+Then install and publish the configuration:
+
 ```bash
 composer require bosnepal/laravel-monitoring
 php artisan vendor:publish --tag=bos-monitoring-config
@@ -18,13 +31,13 @@ php artisan vendor:publish --tag=bos-monitoring-config
 
 ## Configuration (`.env`)
 
-Generate an application-specific ingestion token from the BOS Monitoring dashboard (`/applications`), then add to your application's `.env`:
+Configure your application-specific ingestion endpoint and token in `.env`:
 
 ```dotenv
 BOS_MONITORING_ENABLED=true
-BOS_MONITORING_URL=https://monitoring.bosnepal.com/api/v1/ingest/errors
-BOS_MONITORING_TOKEN=APPLICATION_SPECIFIC_TOKEN
-BOS_MONITORING_APP_ID=REGISTERED_APP_UUID
+BOS_MONITORING_URL=https://your-monitoring-host.example/api/v1/ingest/errors
+BOS_MONITORING_TOKEN=your-application-token
+BOS_MONITORING_APP_ID=your-application-uuid
 BOS_MONITORING_ENV=production
 BOS_MONITORING_DELIVERY=queue
 ```

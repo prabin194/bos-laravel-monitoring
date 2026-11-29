@@ -13,7 +13,7 @@ return [
     | Central Ingestion Endpoint & Credentials
     |--------------------------------------------------------------------------
     */
-    'url' => env('BOS_MONITORING_URL', 'https://monitoring.bosnepal.com/api/v1/ingest/errors'),
+    'url' => env('BOS_MONITORING_URL', ''),
     'token' => env('BOS_MONITORING_TOKEN', ''),
     'app_id' => env('BOS_MONITORING_APP_ID', ''),
     'env' => env('BOS_MONITORING_ENV', env('APP_ENV', 'production')),
