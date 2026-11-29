@@ -1,4 +1,4 @@
-# prabin194/laravel-fault-relay
+# prabin194/fault-relay
 
 Lightweight, non-blocking exception relay client for Laravel applications. Reports sanitized, deduplicated exceptions to a configured central ingestion endpoint without interrupting production requests.
 
@@ -17,7 +17,7 @@ Add the repository to your application's `composer.json`:
 "repositories": [
     {
         "type": "vcs",
-        "url": "https://github.com/prabin194/laravel-fault-relay.git"
+        "url": "https://github.com/prabin194/fault-relay.git"
     }
 ]
 ```
@@ -25,7 +25,7 @@ Add the repository to your application's `composer.json`:
 Then install and publish the configuration:
 
 ```bash
-composer require prabin194/laravel-fault-relay
+composer require prabin194/fault-relay
 php artisan vendor:publish --tag=bos-monitoring-config
 ```
 

@@ -1,5 +1,5 @@
 {
-    "name": "prabin194/laravel-fault-relay",
+    "name": "prabin194/fault-relay",
     "description": "Lightweight, non-blocking Laravel exception relay client with payload sanitization and queue-based delivery.",
     "type": "library",
     "license": "proprietary",
